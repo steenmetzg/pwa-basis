@@ -3,3 +3,7 @@ export { teMelden, nieuweVersieMeldingen, versieGezien, leesVersie } from './rel
 export type { ReleaseTeksten, ReleaseMelding } from './releaseTeksten.js'
 export { default as ConfirmDialog } from './ConfirmDialog.js'
 export { spraakMogelijk, useSpraak } from './spraak.js'
+export { startMeten, tel, telUrl, magTellen, setMetenVoorTest, isGeinstalleerd, isIos } from './meten.js'
+export type { Telling, MetenOpties } from './meten.js'
+export { useInstallatieVraag, vraagWeerVanaf, vergeetLater, LATER_DAGEN } from './installatie.js'
+export { default as InstallatieVraag } from './InstallatieVraag.js'

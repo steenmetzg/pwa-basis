@@ -123,3 +123,42 @@ button:focus-visible {
   background: var(--accent);
   color: #ffffff;
 }
+
+/* De installatievraag (Lijstjes F23). */
+.install {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.install p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.install p svg {
+  vertical-align: -3px;
+}
+
+.install button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  white-space: nowrap;
+}
+
+.install .install-now {
+  background: var(--accent);
+  box-shadow: var(--shadow-accent);
+  color: #ffffff;
+}
