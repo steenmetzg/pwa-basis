@@ -7,10 +7,16 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./basis.css": "./src/basis.css"
   },
-  "files": ["dist", "src/basis.css"],
+  "files": [
+    "dist",
+    "src/basis.css"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepare": "tsc -p tsconfig.build.json",
@@ -18,13 +24,15 @@
     "lint": "oxlint"
   },
   "peerDependencies": {
-    "react": "^19.0.0"
+    "react": "^19.0.0",
+    "lucide-react": ">=1.0.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.0",
     "jsdom": "^29.1.1",
+    "lucide-react": "^1.91.0",
     "oxlint": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
