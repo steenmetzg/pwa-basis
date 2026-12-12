@@ -230,6 +230,8 @@ button:focus-visible {
   border: 1px solid transparent;
   border-radius: 12px;
   background: var(--surface);
+  box-shadow: var(--shadow);
+}
 
 .voice {
   display: flex;
