@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { nieuweVersieMeldingen, teMelden, versieGezien } from './releaseTeksten'
+import { nieuweVersieMeldingen, teMelden, versieGezien } from './releaseTeksten.js'
 
 const teksten = {
   releases: { '1.1': 'Tekst 1.1', '1.2': 'Tekst 1.2', '1.3': 'Tekst 1.3' },

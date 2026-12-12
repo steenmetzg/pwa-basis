@@ -1,4 +1,4 @@
-export { sleutelVoorvoegsel, leesJson, schrijfJson } from './opslag'
-export { teMelden, nieuweVersieMeldingen, versieGezien, leesVersie } from './releaseTeksten'
-export type { ReleaseTeksten, ReleaseMelding } from './releaseTeksten'
-export { default as ConfirmDialog } from './ConfirmDialog'
+export { sleutelVoorvoegsel, leesJson, schrijfJson } from './opslag.js'
+export { teMelden, nieuweVersieMeldingen, versieGezien, leesVersie } from './releaseTeksten.js'
+export type { ReleaseTeksten, ReleaseMelding } from './releaseTeksten.js'
+export { default as ConfirmDialog } from './ConfirmDialog.js'
