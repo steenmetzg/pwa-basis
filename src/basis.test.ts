@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 describe('basis.css', () => {
   it('heeft net zoveel openings- als sluithaken, zodat de stijl van de app erna niet verdwijnt', () => {
-    const css = readFileSync(new URL('./basis.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+    const css = readFileSync('src/basis.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     let diepte = 0
     for (const teken of css) {
       if (teken === '{') diepte++
