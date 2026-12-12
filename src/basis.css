@@ -105,3 +105,21 @@ button:focus-visible {
   box-shadow: var(--shadow-accent);
   color: #ffffff;
 }
+
+/* De microfoon (spraak): rond en lichtblauw, donkerblauw tijdens het luisteren, zoals in Lijstjes en WoonWerk. */
+.mic {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.mic.listening {
+  background: var(--accent);
+  color: #ffffff;
+}
