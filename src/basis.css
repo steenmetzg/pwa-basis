@@ -191,6 +191,11 @@ button:focus-visible {
     color 120ms ease;
 }
 
+/* Twee knoppen (Automatische backup zonder Google Drive): even breed als bij drie. */
+.modes.twee {
+  grid-auto-columns: calc((100% - 12px) / 3);
+}
+
 /* Eén knop in de instellingen (Spraak): even breed als één van vijf knoppen. */
 .modes.single {
   grid-auto-columns: calc((100% - 24px) / 5);

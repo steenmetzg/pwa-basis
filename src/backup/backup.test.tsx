@@ -32,15 +32,33 @@ describe('backup', () => {
     expect(backupNodig({ soort: 'telefoon', laatste: new Date(2026, 11, 11).toISOString() }, nu, v)).toBe(true)
     expect(backupNodig({ soort: 'telefoon', laatste: new Date(2026, 11, 12, 8).toISOString() }, nu, v)).toBe(false)
     expect(backupNodig({ soort: 'telefoon', inhoud: v }, nu, v)).toBe(false)
-    expect(
-      laatsteTekst({ laatste: new Date(2026, 11, 12, 8, 15).toISOString(), waar: 'drive' }, nu),
-    ).toBe('vandaag om 08:15 in Google Drive')
+    expect(laatsteTekst({ laatste: new Date(2026, 11, 12, 8, 15).toISOString(), waar: 'drive' }, nu)).toBe(
+      'vandaag om 08:15 in Google Drive',
+    )
   })
 
-  function Scherm({ lees }: { lees: (t: string) => { gemaakt: Date | null; inhoud: string; zetTerug: () => void } }) {
-    const auto = useAutoBackup(c, () => {})
-    return <BackupInstellingen c={c} auto={auto} lees={lees} vervangt="al je timers" />
+  function Scherm({
+    lees,
+    cfg = c,
+  }: {
+    lees: (t: string) => { gemaakt: Date | null; inhoud: string; zetTerug: () => void }
+    cfg?: BackupConfig
+  }) {
+    const auto = useAutoBackup(cfg, () => {})
+    return <BackupInstellingen c={cfg} auto={auto} lees={lees} vervangt="al je timers" />
   }
+
+  it('zonder Client-ID alleen Uit en Telefoon, met Client-ID ook Google Drive', () => {
+    const lees = () => ({ gemaakt: null, inhoud: '', zetTerug: () => {} })
+    const { unmount } = render(<Scherm lees={lees} />)
+    const groep = screen.getByRole('group', { name: 'Automatische backup' })
+    expect(groep.querySelectorAll('button')).toHaveLength(2)
+    expect(screen.queryByRole('button', { name: 'Google Drive' })).not.toBeInTheDocument()
+    expect(screen.getByTestId('autobackup')).toHaveTextContent('Kies Telefoon om elke dag')
+    unmount()
+    render(<Scherm lees={lees} cfg={{ ...c, clientId: 'x.apps.googleusercontent.com' }} />)
+    expect(screen.getByRole('button', { name: 'Google Drive' })).toBeInTheDocument()
+  })
 
   it('Nu backup maken zet hem in Downloads; inlezen vraagt eerst', async () => {
     URL.createObjectURL = vi.fn(() => 'blob:x')
@@ -48,10 +66,14 @@ describe('backup', () => {
     const zetTerug = vi.fn()
     render(<Scherm lees={() => ({ gemaakt: new Date(2026, 11, 1), inhoud: '3 timers', zetTerug })} />)
     fireEvent.click(screen.getByRole('button', { name: 'Nu backup maken' }))
-    expect(await screen.findByText(/Backup van 2 timers opgeslagen als .*-timer\.json in Downloads/)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Backup van 2 timers opgeslagen als .*-timer\.json in Downloads/),
+    ).toBeInTheDocument()
     const bestand = new File(['{}'], 'b.json', { type: 'application/json' })
     fireEvent.change(screen.getByLabelText('Backupbestand'), { target: { files: [bestand] } })
-    expect(await screen.findByText(/Backup van 1 december 2026 met 3 timers inlezen\? Dit vervangt al je timers\./)).toBeInTheDocument()
+    expect(
+      await screen.findByText(/Backup van 1 december 2026 met 3 timers inlezen\? Dit vervangt al je timers\./),
+    ).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Inlezen' }))
     expect(zetTerug).toHaveBeenCalled()
     expect(screen.getByText('Backup ingelezen: 3 timers.')).toBeInTheDocument()

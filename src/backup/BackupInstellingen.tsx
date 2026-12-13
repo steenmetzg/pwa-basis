@@ -62,7 +62,8 @@ export default function BackupInstellingen({ c, auto, lees, vervangt }: Props) {
       setMap(gekozen)
       setMelding({ kind: 'ok', text: `Backups worden opgeslagen in de map "${gekozen.name}".` })
     } catch (e) {
-      if (!isAbortError(e)) setMelding({ kind: 'error', text: 'Deze map kan niet worden gebruikt. Kies een andere map.' })
+      if (!isAbortError(e))
+        setMelding({ kind: 'error', text: 'Deze map kan niet worden gebruikt. Kies een andere map.' })
     }
   }
 
@@ -153,6 +154,8 @@ export default function BackupInstellingen({ c, auto, lees, vervangt }: Props) {
   }
 
   const soort = auto.staat.soort
+  // Zonder Client-ID geen Google Drive; staat hij nog aan van vroeger, dan blijft de knop staan om hem uit te zetten.
+  const metDrive = !!c.clientId || soort === 'drive'
   const laatste = soort ? laatsteTekst(auto.staat) : null
   const uitleg =
     soort === 'drive'
@@ -161,7 +164,7 @@ export default function BackupInstellingen({ c, auto, lees, vervangt }: Props) {
         ? map
           ? `Elke dag maakt ${c.app} vanzelf een backup in de backupmap "${map.name}" (hieronder). Lukt dat niet, dan gaat hij naar Downloads.`
           : `Elke dag maakt ${c.app} vanzelf een backup in Downloads, want er is nog geen backupmap gekozen (hieronder).`
-        : `${c.app} maakt geen automatische backup. Je moet zelf een backup maken met Nu backup maken (hieronder). Kies Google Drive of Telefoon om elke dag vanzelf een backup te maken.`
+        : `${c.app} maakt geen automatische backup. Je moet zelf een backup maken met Nu backup maken (hieronder). Kies ${metDrive ? 'Google Drive of Telefoon' : 'Telefoon'} om elke dag vanzelf een backup te maken.`
   const mapUitleg = map
     ? soort === 'telefoon'
       ? `Map: ${map.name}. Hier staan je automatische backups en de backups die je zelf maakt.`
@@ -171,29 +174,31 @@ export default function BackupInstellingen({ c, auto, lees, vervangt }: Props) {
   return (
     <div className="backup">
       <h3 className="backup-kop">Automatische backup</h3>
-      <div className="modes" role="group" aria-label="Automatische backup">
+      <div className={metDrive ? 'modes' : 'modes twee'} role="group" aria-label="Automatische backup">
         {(
           [
             [null, 'Uit', CircleOff],
             ['drive', 'Google Drive', Cloud],
             ['telefoon', 'Telefoon', Smartphone],
           ] as const
-        ).map(([s, naam, Icoon]) => {
-          const gekozen = (soort ?? null) === s
-          return (
-            <button
-              key={naam}
-              type="button"
-              className={gekozen ? 'mode selected' : 'mode'}
-              aria-pressed={gekozen}
-              disabled={autoBezig}
-              onClick={() => void kiesAuto(s)}
-            >
-              <Icoon size={20} strokeWidth={1.75} aria-hidden />
-              <span>{naam}</span>
-            </button>
-          )
-        })}
+        )
+          .filter(([s]) => metDrive || s !== 'drive')
+          .map(([s, naam, Icoon]) => {
+            const gekozen = (soort ?? null) === s
+            return (
+              <button
+                key={naam}
+                type="button"
+                className={gekozen ? 'mode selected' : 'mode'}
+                aria-pressed={gekozen}
+                disabled={autoBezig}
+                onClick={() => void kiesAuto(s)}
+              >
+                <Icoon size={20} strokeWidth={1.75} aria-hidden />
+                <span>{naam}</span>
+              </button>
+            )
+          })}
       </div>
       <p className="muted auto-uitleg" data-testid="autobackup">
         {uitleg}
