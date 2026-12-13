@@ -191,6 +191,11 @@ button:focus-visible {
     color 120ms ease;
 }
 
+/* Eén knop in de instellingen (Spraak): even breed als één van vijf knoppen. */
+.modes.single {
+  grid-auto-columns: calc((100% - 24px) / 5);
+}
+
 .mode.selected {
   background: linear-gradient(180deg, #2f5fe0, var(--accent));
   box-shadow: var(--shadow-accent);

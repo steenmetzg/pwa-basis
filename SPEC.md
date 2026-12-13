@@ -28,6 +28,7 @@ Samengevoegd uit Lijstjes en WoonWerk, steeds de beste versie van beide, met de 
 | Automatische backup en Google Drive | `autoBackup.ts`, `drive.ts` | mapnaam en Client-ID als instelling |
 | Gebruik meten | `meten.ts` | voorvoegsel als instelling |
 | Spraakherkenning | `speech.ts` | de basis (luisteren, foutmeldingen, microfoonknop) gedeeld; wat er met de tekst gebeurt (komma's, datums, uren) blijft in de app |
+| Knop Microfoon in Instellingen | `Settings.tsx` (deel) | `SpraakInstelling`: tegel met microfoon-icoon, blauw = aan, zoals in Lijstjes en WoonWerk; kopje en uitleg blijven in de app (op verzoek van Greco, 13 december 2026) |
 | Basisstijl | `index.css` (deel) | kleuren, knoppen, microfoon, meldingen; de rest blijft per app |
 
 ## 4. Volgorde
